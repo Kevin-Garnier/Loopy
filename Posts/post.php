@@ -1,9 +1,9 @@
 <?php
 //Affiche un post en particulier
-    require_once("C:\\Xamp\htdocs\Projet\Library\\view.php");
-    require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-    require_once("C:\\Xamp\htdocs\Projet\Library\data_Treatment.php");
-    require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
+    require_once("..\Library\\view.php");
+    require_once("..\Library\\header.php");
+    require_once("..\Library\data_Treatment.php");
+    require_once("..\Library\\connection.php");
     phpHead();
     $data=$_GET;
     preTreatment($data);
@@ -13,7 +13,7 @@
         exit;
     }
     $connection=connect("Localhost","root","","social");
-    
+
     $req= 'SELECT * FROM users U, posts P
                 WHERE P.id='.$data['id'].';';
     $results = mysqli_query($connection, $req);
@@ -25,5 +25,5 @@
     preTreatment($line);
     disconnect($connection, $results);
     postPage($line);
-    
+
 

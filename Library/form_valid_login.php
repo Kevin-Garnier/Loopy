@@ -1,6 +1,6 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\data_Treatment.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\form_valid.php");
+require_once("..\Library\\data_Treatment.php");
+require_once("..\Library\\form_valid.php");
 
 function crypte ($pwd) { //Crypte un mot de passe
     return md5($pwd);

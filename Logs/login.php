@@ -1,9 +1,9 @@
 <?php
 //Gere le login
-require_once("C:\\Xamp\htdocs\Projet\Library\\create_form.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\form_valid_login.php");
+require_once("..\Library\\create_form.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\connection.php");
+require_once("..\Library\\form_valid_login.php");
 require_once("session_init.php");
 $REQUIRES=consRequire(array("email","password"));
 $data=$_POST;
@@ -13,7 +13,7 @@ $ok=verifierRequire($REQUIRES,$data,$errors);
 if(empty($data)) {
     ErrorformLogin("login.php",0);
     exit;
-}  
+}
 else {
 $connection=connect("localhost","root","","social");
 $req='SELECT id,admin_user,password FROM users WHERE mail=\''.$data["email"].'\';';

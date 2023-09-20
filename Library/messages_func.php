@@ -1,8 +1,8 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
+require_once("..\Library\\connection.php");
 function messageInputBar($id_user, $id_toUser, $friend_nickname)
 { ?>
-    <form action="http://localhost/Projet/Messages/addMessages.php" method="post">
+    <form action="addMessages.php" method="post">
         <textarea placeholder="Entrez votre message" name="content"></textarea>
         <input type="hidden" name="nickname" value="<?= $friend_nickname ?>" />
         <input type="hidden" name="id_user" value="<?= $id_user ?>" />
@@ -22,14 +22,14 @@ function printChatBoxes()
             INNER JOIN (
                 SELECT id_user,id_toUser, MAX(date) AS date_last_message
                 FROM messages
-                WHERE 
+                WHERE
                 id_user=' . $_SESSION["id"] . ' OR id_toUser=' . $_SESSION["id"] . '
                 GROUP BY id
             ) tmp
-            
+
             ON tmp.id_toUser=M.id_toUser
             AND tmp.date_last_message=M.date
-            
+
             ) AS D
             WHERE id <> ' . $_SESSION["id"] . '
             GROUP BY D.id,D.nickname
@@ -84,11 +84,11 @@ function printMessages($id_user, $id_friend)
             INNER JOIN (
                 SELECT id_user,id_toUser
                 FROM messages
-                WHERE 
+                WHERE
                 (id_user=' . $id_user . ' AND id_toUser=' . $id_friend . ') OR (id_toUser=' . $id_user . ' AND id_user=' . $id_friend . ')
                 GROUP BY id
             ) tmp
-    
+
             ON tmp.id_toUser=M.id_toUser AND tmp.id_user=M.id_user
             GROUP BY M.id
             ORDER BY M.date ASC;';
@@ -113,7 +113,7 @@ function printMyMessage_box($line)
 ?>
     <div class="MyMessage_box Message_box">
         <div class="MyButtons right">
-            <div class="rigth"><?php deleteMessage_button($line["id"]) ?></div>      
+            <div class="rigth"><?php deleteMessage_button($line["id"]) ?></div>
             <div class="date right">
                 <time datetime="<?=$line['date']?>"><?=Sentdate($line['date'])?></time>
             </div>
@@ -131,7 +131,7 @@ function printMyMessage_box($line)
 }
 
 function printFriendMessage_box($line)
-{    //Affiche les message envoye par son correspondant 
+{    //Affiche les message envoye par son correspondant
 ?>
     <div class="FriendMessage_box Message_box">
         <a href="http://localhost/Projet/Home/profile.php?nickname=<?=searchNicknameById($line['id_user'])?>">
@@ -158,7 +158,7 @@ function deleteMessage_button($id)
         <form action="http://localhost/Projet//Library//delete.php" method="post">
             <input type="hidden" name="type" value="6">
             <input type="hidden" name="id_message" value="<?= $id ?>">
-            <input type="hidden" name="oldPage" value="<?= 'http://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']; ?>"> <?php //Permet la redirection vers l'ancienne page 
+            <input type="hidden" name="oldPage" value="<?= 'http://' . $_SERVER['HTTP_HOST'] . $_SERVER['REQUEST_URI']; ?>"> <?php //Permet la redirection vers l'ancienne page
                                                                                                                         ?>
             <input class="round_button red_button "type="submit" value="Supprimer">
         </form>

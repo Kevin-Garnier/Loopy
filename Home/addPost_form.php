@@ -1,5 +1,5 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\view.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\view.php");
 phpHead();
 addPost_formPage();

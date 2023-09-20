@@ -1,7 +1,7 @@
 <?php
 //Affiche les taches des administarateurs, uniquement visibles par les admins
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\view.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\view.php");
 phphead();
 $connection = connect("localhost", "root", "", "social");
     $req =   'SELECT A.id,U.nickname,A.id_user,A.id_post,A.id_comment,A.type,A.date

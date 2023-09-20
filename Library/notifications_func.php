@@ -1,13 +1,13 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\data_Treatment.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\constructionPage.php");
+require_once("..\Library\\data_Treatment.php");
+require_once("..\Library\\constructionPage.php");
 
 function printNotifs ($results) {   //Affiche les notifications
     if (isset($results)) {
         while($line=mysqli_fetch_assoc($results)) {
             preTreatment($line);?>
             <article class="notification noDecoration_links">
-        <?php switch ($line["type"]) {  
+        <?php switch ($line["type"]) {
             case 0: printFriendNotif($line)?>
                 <div class="notification_button"><?=acceptFriend_button($line["id"])?>
             <?php break;
@@ -19,7 +19,7 @@ function printNotifs ($results) {   //Affiche les notifications
                 </div>
             </article>
        <?php }
-    } 
+    }
 }
 
 function printFriendNotif($line) {  //Affiche une notification liee aux amis
@@ -111,14 +111,14 @@ function numNotifs () { //Retourne le nombre de notifications
     $connection=connect("localhost","root","","social");
     $req=   'SELECT U.nickname,U.private_profile,N.id_post,N.id_message,N.type,N.date,N.id AS id_notification
             FROM users U, notifications N
-            WHERE 
+            WHERE
             IF('.$_SESSION["id"].'=N.id_user,N.id_oUser=U.id,NULL)
             ORDER BY date DESC;';
     $results=mysqli_query($connection,$req);
     if (!$results||empty($results)) {
         disconnect($connection,$results);
         return 0;
-    } 
+    }
     else {
         disconnect($connection,$results);
         return mysqli_num_rows($results);

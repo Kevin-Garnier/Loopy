@@ -1,6 +1,6 @@
 
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
+require_once("..\Library\\connection.php");
 
 function subscribe($id,$friend_id) { //Ajoute un nouvel ami a la base de donnée friends
     $connection=connect("localhost","root","","social");
@@ -23,7 +23,7 @@ function subscribe($id,$friend_id) { //Ajoute un nouvel ami a la base de donnée
 
 function unsubscribe($id,$id_friend) { //Desabonne
     $connection=connect("localhost","root","","social");
-    $req='DELETE FROM friends WHERE id_user='.$id.' AND id_friend='.$id_friend.';'; 
+    $req='DELETE FROM friends WHERE id_user='.$id.' AND id_friend='.$id_friend.';';
     mysqli_query($connection,$req);
     $req='DELETE FROM notifications WHERE id_oUser='.$id.' AND id_user='.$id_friend.' AND type=0;';
     mysqli_query($connection,$req);
@@ -40,15 +40,15 @@ function acceptFriend ($id_user,$id_friend) { //accepte une demande
 
 function printSubscriptionList() { //Affiche la liste d'abonnements
     $connection=connect("localhost","root","","social");
-    $req=' SELECT id,nickname,connected FROM friends 
-    INNER JOIN users ON friends.id_friend=users.id 
+    $req=' SELECT id,nickname,connected FROM friends
+    INNER JOIN users ON friends.id_friend=users.id
     AND friends.id_user='.$_SESSION["id"].' AND friends.accepted=TRUE;';
     $results=mysqli_query($connection,$req);
     if (!$results || mysqli_num_rows($results)==0) { ?>
     <div>
         <span>Aucun abonnement </span>
     </div>
-<?php 
+<?php
     } else { ?>
     <?php
     while ($line=mysqli_fetch_assoc($results)) { ?>
@@ -62,22 +62,22 @@ function printSubscriptionList() { //Affiche la liste d'abonnements
                 <?=addFriend_button($line["id"]) ?>
             </div>
         </article>
-<?php }    
+<?php }
     }
     disconnect($connection,$results);
 }
 
 function printWaitingList() { //Affiche la liste de demandes d'abonnements
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users ON friends.id_user=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users ON friends.id_user=users.id
     AND id_friend='.$_SESSION["id"].' AND friends.accepted=FALSE;';
     $results=mysqli_query($connection,$req);
     if (!$results || mysqli_num_rows($results)==0) { ?>
     <div>
-        <span>Aucune demande d'abonnement en attente</span>
+        <span>Aucun abonnement </span>
     </div>
-<?php 
+<?php
     } else { ?>
     <?php
     while ($line=mysqli_fetch_assoc($results)) { ?>
@@ -90,24 +90,24 @@ function printWaitingList() { //Affiche la liste de demandes d'abonnements
             <div><?php acceptFriend_button($line["id"]); ?> </div>
             <div><?php refuseSubscriptionAsk_button($line["id"]);?></div>
         </article>
-<?php }    
+<?php }
     }
     disconnect($connection,$results);
 }
 
 function printSubscribersList() { //Affiche la liste d'abonnées
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users 
-    ON friends.id_user=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users
+    ON friends.id_user=users.id
     AND friends.id_friend='.$_SESSION["id"].' AND friends.accepted=TRUE;';
     $results=mysqli_query($connection,$req);
     if (!$results || mysqli_num_rows($results)==0) { ?>
     <div>
         <span>Aucun abonné </span>
     </div>
-<?php 
-    } else { 
+<?php
+    } else {
         while ($line=mysqli_fetch_assoc($results)) { ?>
     <article class=" Subscriber Subscribers_box">
         <?=friendListBox($line);?>
@@ -119,13 +119,13 @@ function printSubscribersList() { //Affiche la liste d'abonnées
             <?=addFriend_button($line["id"]) ?>
         </div>
     </article>
-            
-<?php } 
+
+<?php }
     }
     disconnect($connection,$results);
 }
 function friendListBox($line)
-{ //Genere une boite ami contenant un lien vers sa page de profil 
+{ //Genere une boite ami contenant un lien vers sa page de profil
     ?>
     <a href="http://localhost/Projet/Home/profile.php?nickname=<?=$line['nickname']?>"">
         <div class="friend_box">
@@ -195,9 +195,9 @@ function friend_button($id_friend) {    //Cree le bouton de desabonnement?>
 
 function numSubscribers() {     //Affiche le nombre d'abonnes
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users 
-    ON friends.id_user=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users
+    ON friends.id_user=users.id
     AND friends.id_friend='.$_SESSION["id"].' AND friends.accepted=TRUE;';
     $results=mysqli_query($connection,$req);
     if (!$results) {
@@ -209,8 +209,8 @@ function numSubscribers() {     //Affiche le nombre d'abonnes
 
 function numSubscriptions() {   //Affiche le nombre d'abonnements
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users ON friends.id_friend=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users ON friends.id_friend=users.id
     AND friends.id_user='.$_SESSION["id"].' AND friends.accepted=TRUE;';
     $results=mysqli_query($connection,$req);
     if (!$results) {
@@ -222,8 +222,8 @@ function numSubscriptions() {   //Affiche le nombre d'abonnements
 
 function numWaiting($id_user) { //Affiche le nombre de demande d'abonnements
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users ON friends.id_user=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users ON friends.id_user=users.id
     AND id_friend='.$id_user.' AND friends.accepted=FALSE;';
     $results=mysqli_query($connection,$req);
     if (!$results) {

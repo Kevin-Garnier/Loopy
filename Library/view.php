@@ -1,11 +1,11 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\constructionPage.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\posts_func.php");
-require_once("C:\\Xamp\htdocs\Projet\\Admin\\admin_func.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\notifications_func.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\messages_func.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\profile_func.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\search_func.php");
+require_once("..\Library\\constructionPage.php");
+require_once("..\Library\\posts_func.php");
+require_once("..\\Admin\\admin_func.php");
+require_once("..\Library\\notifications_func.php");
+require_once("..\Library\\messages_func.php");
+require_once("..\Library\\profile_func.php");
+require_once("..\Library\\search_func.php");
 
 function commentPage ($line) {
     if(empty($line)) {
@@ -15,7 +15,7 @@ function commentPage ($line) {
     head("Commentaire", array("http://localhost/Projet/Style/sidebar.css","http://localhost/Projet/Style/home.css")); ?>
 <body>
 <?=bodyConstruction()?>
-    <div class ="comments"> 
+    <div class ="comments">
         <?php printComment ($line);?>
     </div>
 </div>
@@ -55,7 +55,7 @@ function adminPage ($results) {
 <body>
     <?php
     bodyConstruction();
-    
+
     if (!$results || empty($results) || mysqli_num_rows($results) == 0) {
         noTasks();
     } else {
@@ -85,7 +85,7 @@ function homePage() {
                 <?=newsFeed();?>
             </div>
         </div>
-    </div>   
+    </div>
 </body>
 </html>
 <?php
@@ -98,9 +98,9 @@ head("notifications", array("http://localhost/Projet/Style/sidebar.css","http://
 <?php
 bodyConstruction();
 if (!$results || empty($results) || mysqli_num_rows($results) == 0) {
-    noNotifications();   
+    noNotifications();
 } else {
-    printNotifs($results);   
+    printNotifs($results);
 }?>
 </div>
 </div>
@@ -114,11 +114,13 @@ function subscribersPage ($num) {
     head("Abonnements", array("http://localhost/Projet/Style/sidebar.css","http://localhost/Projet/Style/notification.css"));
 ?>
 <body>
-    <?=bodyConstruction();?>
     <div class="SubscribersList_title">
         <h2> <?= $num ?> Abonnés </h2>
     </div>
-    <?=printSubscribersList();?>
+    <?php
+    bodyConstruction();
+    printSubscribersList();
+    ?>
 </div>
 </div>
 </div>
@@ -132,12 +134,13 @@ function subscriptionsPage($num) {
 ?>
 
 <body>
-    
-    <?=bodyConstruction()?>
     <div class="SubscriptionList_title">
         <h2 id="People"> <?= $num ?> Abonnements </h2>
     </div>
-    <?=printSubscriptionList()?>
+    <?php
+    bodyConstruction();
+    printSubscriptionList();
+    ?>
 </div>
 </div>
 </div>
@@ -150,12 +153,13 @@ function waitingPage ($num) {
     head("Abonnements", array("http://localhost/Projet/Style/sidebar.css","http://localhost/Projet/Style/notification.css"));
 ?>
 <body>
-    
-    <?=bodyConstruction()?>
     <div class="SubscriptionList_title">
         <h2 id="People"> <?= $num ?> demandes d'abonnements en attentes </h2>
     </div>
-    <?=printWaitingList();?>
+    <?php
+    bodyConstruction();
+    printWaitingList();
+    ?>
 </div>
 </div>
 </div>
@@ -215,7 +219,7 @@ function postPage($line) {
         exit;
     }
     head(
-        $line['nickname']." sur Loopy: ".$line['content'], 
+        $line['nickname']." sur Loopy: ".$line['content'],
         array(
             "http://localhost/Projet/Style/sidebar.css","http://localhost/Projet/Style/home.css","http://localhost/Projet/Style/direct.css"
             )
@@ -224,9 +228,9 @@ function postPage($line) {
     <?=bodyConstruction()?>
     <article class="post_box">
         <?php showPost($line); ?>
-        <div class ="comments"> 
+        <div class ="comments">
             <h4> Commentaires: </h4>
-            <?= printComments ($line['id'],$line["id_user"])?>   
+            <?= printComments ($line['id'],$line["id_user"])?>
         </div>
     </article>
     <footer>
@@ -245,7 +249,7 @@ function postPage($line) {
 function profilePage($data,$id_user) {
     head($data['nickname'],array("http://localhost/Projet/Style/sidebar.css","http://localhost/Projet/Style/home.css"
     ,"http://localhost/Projet/Style/profile.css"));
-    
+
     if(!empty($id_user)){?>
         <body>
             <?=sidebar();?>
@@ -268,7 +272,7 @@ function profilePage($data,$id_user) {
         </body>
         </html>
         <?php
-    }else { 
+    }else {
         header('Location: http://localhost/Projet/Home/home.php'); // Pensez à faire des redirection avec messages ?
     exit;
     }

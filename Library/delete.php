@@ -1,15 +1,15 @@
 <?php
 //s'occupe de supprimer les utilisateurs, les publications et les commentaires
-require_once("C:\\Xamp\htdocs\Projet\Library\\data_Treatment.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
+require_once("..\Library\\data_Treatment.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\connection.php");
 phpHead();
 $data = $_POST;
 preTreatment($data);
 if (
     !isset($data) || empty($data["oldPage"]) || empty($data["type"]) ||
     (empty($data["id_user"]) && empty($data["id_post"]) && empty($data["id_comment"])
-        && empty($data["id_notification"]) && empty($data["id_adminTask"]) 
+        && empty($data["id_notification"]) && empty($data["id_adminTask"])
         && empty($data["id_message"]) && empty($data["id_friend"]))
 ) {
     header('Location:http://localhost/Projet/Home/');
@@ -52,7 +52,7 @@ switch ($data["type"]) {
         deleteMessage($data["id_message"]);
         header('Location:' . urldecode($data["oldPage"]));
         break;
-    
+
     case 7: //Suppression demande d'abonnement
         deleteSubscriptionAsk($data["id_friend"]);
         header('Location:' . urldecode($data["oldPage"]));

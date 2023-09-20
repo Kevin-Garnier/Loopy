@@ -1,8 +1,8 @@
 <?php
 //Recupere les donnees grace a un form et modifie la bd pour l'acceptation de la demande d'abonnement
-require_once("C:\\Xamp\htdocs\Projet\Friends\\friends_func.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\data_Treatment.php");
+require_once("..\Friends\\friends_func.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\data_Treatment.php");
 phpHead();
 $data = $_POST;
 preTreatment($data);

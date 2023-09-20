@@ -1,8 +1,8 @@
 <?php
 	//Validation de Formulaire
-	//champ Require du formulaire	
-	require_once("C:\\Xamp\htdocs\Projet\Library\\data_Treatment.php");
-	require_once("C:\\Xamp\htdocs\Projet\Library\\form_valid.php");
+	//champ Require du formulaire
+	require_once("..\Library\\data_Treatment.php");
+	require_once("..\Library\\form_valid.php");
 
 	function crypte ($pwd) { //Crypte un mot de passe
 		return md5($pwd);
@@ -17,7 +17,7 @@
 		GLOBAL $error;
 		$ok=true;
 		if(!preg_match("/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,30}$/",$pwd)) {
-			$error["password"]="Votre mot de passe doit contenir au moins 8 caractères au minimum et 30 au maximun(au moins une majuscule,une minuscule et un chiffre)"; 
+			$error["password"]="Votre mot de passe doit contenir au moins 8 caractères au minimum et 30 au maximun(au moins une majuscule,une minuscule et un chiffre)";
 			$ok=false;
 		}
 		return $ok;
@@ -60,7 +60,7 @@
 	function email_valid($mail){ // verifie si l'email est correct
 		GLOBAL $connection,$error;
 		$ok = true;
-		
+
 		if(!filter_var($mail, FILTER_VALIDATE_EMAIL)){
 			$error['mail']= "Votre adresse mail n'est pas valide. ";
 			$ok=false;

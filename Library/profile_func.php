@@ -1,6 +1,6 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\constructionPage.php");
+require_once("..\Library\\connection.php");
+require_once("..\Library\\constructionPage.php");
 
 function biography($data,$id_user){ // a mettre dans un autre fichier?>
     <div class="bio_box noDecoration_links round_button">
@@ -15,15 +15,15 @@ function biography($data,$id_user){ // a mettre dans un autre fichier?>
             <div class="bio_box_subscription">
             <span><?=numSubscriptions2($id_user)?></span>
             <span>Abonnements</span>
-                
+
             </div>
             <div class="bio_box_subscribers">
             <span><?=numSubscribers2($id_user)?></span>
-            <span>Abonnées</span>   
-            </div> 
+            <span>Abonnées</span>
+            </div>
     </div>
     <div class="bio_button">
-            <a class="bio_msg bio_signalment pointer noBorder round_button" 
+            <a class="bio_msg bio_signalment pointer noBorder round_button"
             href="http://localhost/Projet/Messages/direct.php?to=<?=searchNicknameById($id_user)?>">
                 <span> Envoyer un message </span>
             </a>
@@ -47,7 +47,7 @@ function Mybiography ($data) {?>
             <a class="bio_box_subscription sidebar_div_style" href="http://localhost/Projet/Home/subscriptions.php">
             <span><?=numSubscriptions2($_SESSION['id'])?></span>
                 <span>Abonnements</span>
-                
+
             </a>
             <a class="bio_box_subscribers sidebar_div_style" href="http://localhost/Projet/Home/subscribers.php">
                 <span><?=numSubscribers2($_SESSION['id'])?></span>
@@ -56,7 +56,7 @@ function Mybiography ($data) {?>
             <a class="bio_box_waiting sidebar_div_style" href="http://localhost/Projet/Home/waiting.php">
                 <span><?=numWaiting($_SESSION['id'])?></span>
                 <span>En attente </span>
-                
+
             </a>
     </div>
     <div class="bio_button">
@@ -69,9 +69,9 @@ function Mybiography ($data) {?>
 
 function numSubscribers2($id_user) {     //Affiche le nombre d'abonnes
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users 
-    ON friends.id_user=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users
+    ON friends.id_user=users.id
     AND friends.id_friend='.$id_user.' AND friends.accepted=TRUE;';
     $results=mysqli_query($connection,$req);
     if (!$results) {
@@ -83,8 +83,8 @@ function numSubscribers2($id_user) {     //Affiche le nombre d'abonnes
 
 function numSubscriptions2($id_user) {   //Affiche le nombre d'abonnements
     $connection=connect("localhost","root","","social");
-    $req='SELECT id,nickname,connected FROM friends 
-    INNER JOIN users ON friends.id_friend=users.id 
+    $req='SELECT id,nickname,connected FROM friends
+    INNER JOIN users ON friends.id_friend=users.id
     AND friends.id_user='.$id_user.' AND friends.accepted=TRUE;';
     $results=mysqli_query($connection,$req);
     if (!$results) {
@@ -96,7 +96,7 @@ function numSubscriptions2($id_user) {   //Affiche le nombre d'abonnements
 
 function changePP () { ?>
         <div class="form_box">
-            <form action="http://localhost/Projet/pp/pp.php" method="post" name="form" id="form" enctype="multipart/form-data">  
+            <form action="http://localhost/Projet/pp/pp.php" method="post" name="form" id="form" enctype="multipart/form-data">
                     <p>Ajouter une image: (Votre image doit être en format jpeg ou png) </p>
                     <input type="file" name="image" id="file" class="inputfile" />
                     <label for="file"><i class="fas fa-upload"></i>Choisissez une image</label>

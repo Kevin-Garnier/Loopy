@@ -1,5 +1,5 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
+require_once("..\Library\\connection.php");
 session_start();
 function phpHead() { //OBLIGATOIRE SUR TOUTE LES PAGE !!!:
     //Verfie si l'utilisateur est passé par login et est bien connecté
@@ -19,7 +19,7 @@ function timeout() { //Deconnecte automatique l'utilisateur inactif
         $_SESSION=array();
         session_destroy();
         header('Location:http://localhost/Projet/Logs/login.php');
-        exit; 
+        exit;
     }
     $lifetime=3600; //Deconnexion fixe a une heure apres la derniere activite
 
@@ -32,7 +32,7 @@ function timeout() { //Deconnecte automatique l'utilisateur inactif
             }
             $_SESSION=array();
             session_destroy();
-            
+
             header('Location: http://localhost/Projet/Logs/login.php');
             exit;
     }

@@ -1,10 +1,10 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Friends\\friends_func.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\data_Treatment.php");
-require_once("C:\\Xamp\htdocs\Projet\\Admin\\admin_func.php");
+require_once("..\Friends\\friends_func.php");
+require_once("..\Library\\connection.php");
+require_once("..\Library\\data_Treatment.php");
+require_once("..\\Admin\\admin_func.php");
 
-function head($nom, $style) { //Construit le head cote html avec les parametres 
+function head($nom, $style) { //Construit le head cote html avec les parametres
 ?>
 <!doctype html>
 <html lang="fr">
@@ -77,7 +77,7 @@ function sidebar() { //Genere la sidebar
 
 function menu() { //Genere le menu de navigation
 ?>
-        
+
         <nav>
                 <a class ="sidebar_div_style" href="http://localhost/Projet/Home/home.php">
                     <i class="fa fa-fw fa-home menu_icon "></i>
@@ -113,18 +113,18 @@ function menu() { //Genere le menu de navigation
 
 function printConnectedFriendList() { //Affiche 5 amis connectes
     $connection=connect("localhost","root","","social");
-    $req=' SELECT id,nickname,connected FROM friends INNER JOIN users ON friends.id_friend=users.id 
+    $req=' SELECT id,nickname,connected FROM friends INNER JOIN users ON friends.id_friend=users.id
     AND friends.id_user='.$_SESSION["id"].' AND friends.accepted=TRUE AND connected=true LIMIT 5;';
     $results=mysqli_query($connection,$req);
     if (!$results || mysqli_num_rows($results)==0) { ?>
         <div>
             <span>Aucun ami connecté </span>
         </div>
-<?php 
+<?php
     } else { ?>
         <div class="results">
             <span id="people"> contacts </span>
-    <?php 
+    <?php
         while ($line=mysqli_fetch_assoc($results)) { ?>
             <div class="connectedFriends_boxes spaced_item"><?php friendLinkedBox($line);?></div>
         <?php } ?>
@@ -151,7 +151,7 @@ function friendLinkedBox ($line) { //Affiche le pseudo d'un ami avec un lien sur
                 </a>
             </div>
         </div>
-<?php    
+<?php
 }
 
 function searchNicknameById($id) { //Retourne le pseudo associé a l'id
@@ -189,7 +189,7 @@ function userSignalment($id_user)
     if (!$results || mysqli_num_rows($results) == 0) {
         userSignalment_button($id_user); //bouton signaler
     } else {
-       SignalmentRequestSent_button(); //bouton signale        
+       SignalmentRequestSent_button(); //bouton signale
     }
     disconnect($connection,$results);
 }
@@ -205,7 +205,7 @@ function postSignalment($id_post,$id_user) {
     if (!$results || mysqli_num_rows($results) == 0) {
         postSignalment_button($id_user,$id_post); //bouton signaler
     } else {
-        SignalmentRequestSent_button(); //bouton signale        
+        SignalmentRequestSent_button(); //bouton signale
     }
     disconnect($connection,$results);
 }
@@ -273,7 +273,7 @@ function getNumTasks () {
     return mysqli_num_rows($results);
 }
 
-function notifPin($num) { 
+function notifPin($num) {
     if (empty($num)|| $num===0) {
         return;
     }

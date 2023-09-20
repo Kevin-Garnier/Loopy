@@ -1,8 +1,8 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\data_Treatment.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\view.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\data_Treatment.php");
+require_once("..\Library\\connection.php");
+require_once("..\Library\\view.php");
 phpHead();
 $data=$_GET;
 preTreatment($data);
@@ -12,7 +12,7 @@ if(empty($_GET['id']) ) {
     exit;
 }
 $connection=connect("Localhost","root","","social");
-    
+
 $req= 'SELECT * FROM comments
                 WHERE id='.$data['id'].';';
 $results = mysqli_query($connection, $req);

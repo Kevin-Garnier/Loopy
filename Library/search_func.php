@@ -1,8 +1,8 @@
 <?php
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\constructionPage.php");
-require_once("C:\\Xamp\htdocs\Projet\\Admin\\admin_func.php");
+require_once("..\Library\\connection.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\constructionPage.php");
+require_once("..\\Admin\\admin_func.php");
 
 function searchUser($search)
 { //Fonction de recherche coté users
@@ -19,7 +19,7 @@ function searchUser($search)
     <div class="results">
         <h2 id="People"> Personnes </h2>
 <?php while ($line = mysqli_fetch_assoc($results)) { ?>
-        <article class="Searched_user noDecoration_links"> <?php //Correction : le format des liens n'a pas ete change?>
+        <article class="Searched_user">
             <?=friendBox($line)?>
             <?php if ($line['id']!= $_SESSION['id']) {?>
                 <a href="http://localhost/Projet/Messages/direct.php?to=<?=$line['nickname']?>">
@@ -40,7 +40,7 @@ function searchUser($search)
 }
 
 function friendBox($line)
-{ //Genere une boite ami contenant un lien vers sa page de profil 
+{ //Genere une boite ami contenant un lien vers sa page de profil
     ?>
     <a href="http://localhost/Projet/Home/profile.php?nickname=<?=$line['nickname']?>"">
         <div class="friend_box">
@@ -56,7 +56,7 @@ function friendBox($line)
 }
 
 function printUserResults($search) { //Affiche le resultats cote utilisateur ?>
-    
+
 <?php $found = searchUser($search);
         if (!$found) { ?>
             <div>

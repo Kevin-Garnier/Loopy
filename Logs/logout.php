@@ -1,7 +1,7 @@
 <?php
 //Gere le logout
-require_once("C:\\Xamp\htdocs\Projet\Library\\header.php");
-require_once("C:\\Xamp\htdocs\Projet\Library\\connection.php");
+require_once("..\Library\\header.php");
+require_once("..\Library\\connection.php");
 phpHead();
 if(isset($_SESSION["id"])) {
 $connection=connect("localhost","root","","social");

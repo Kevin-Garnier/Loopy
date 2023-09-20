@@ -92,7 +92,7 @@ CREATE TABLE IF NOT EXISTS notifications (
     PRIMARY KEY (id),
     CONSTRAINT notifications_oUser FOREIGN KEY (id_oUser) REFERENCES users (id) ON DELETE CASCADE,
     CONSTRAINT notifications_user FOREIGN KEY (id_user) REFERENCES users (id) ON DELETE CASCADE,
-    CONSTRAINT notifications_posts FOREIGN KEY (id_post) REFERENCES posts (id) ON DELETE CASCADE,
+    CONSTRAINT notifications_posts FOREIGN KEY (id_posts) REFERENCES posts (id) ON DELETE CASCADE,
     CONSTRAINT notifications_message FOREIGN KEY (id_message) REFERENCES messages (id) ON DELETE CASCADE
 ) 
 ENGINE=InnoDB DEFAULT CHARSET=utf8;
