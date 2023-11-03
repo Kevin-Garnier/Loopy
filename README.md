@@ -81,3 +81,18 @@ Les notifications sont de plusieurs types :  messages, invitation, like
 
 ## Screenshots
 
+![image](./screenshots/screenshot_1.png)
+
+
+![image](./screenshots/screenshot_2.png)
+
+
+![image](./screenshots/screenshot_3.png)
+
+![image](./screenshots/screenshot_5.png)
+
+![image](./screenshots/screenshot_4.png)
+
+![image](./screenshots/screenshot_6.png)
+
+
