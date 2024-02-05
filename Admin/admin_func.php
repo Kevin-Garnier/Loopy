@@ -1,7 +1,11 @@
 <?php
+require_once("../constants.php")
+?>
+<?php
+
 function userSignalment_button($id_user) {  //Cree un bouton signaler ?>
     <div class="">
-    <form action="http://localhost/Projet/Admin/addTask.php" method="post">
+    <form action="<?='http:'.$_SERVER['HTTP_HOST'].'/Admin/addTask.php'?>" method="post">
         <input type="hidden" name="id_oUser" value="<?=$_SESSION["id"]?>">
         <input type="hidden" name="id_user" value="<?=$id_user?>">
         <input type="hidden" name="type" value="1">
@@ -14,7 +18,7 @@ function userSignalment_button($id_user) {  //Cree un bouton signaler ?>
 
 function postSignalment_button($id_user,$id_post) {  //Cree un bouton signaler ?>
     <div class="signalment_button round_button pointer">
-    <form action="http://localhost/Projet/Admin/addTask.php" method="post">
+    <form action='http:'.$ROOT_NAME.'/Admin/addTask.php' method="post">
         <input type="hidden" name="id_oUser" value="<?=$_SESSION["id"]?>">
         <input type="hidden" name="id_user" value="<?=$id_user?>">
         <input type="hidden" name="id_post" value="<?=$id_post?>">
@@ -28,7 +32,7 @@ function postSignalment_button($id_user,$id_post) {  //Cree un bouton signaler ?
 
 function commentSignalment_button($id_user,$id_comment) {  //Cree un bouton signaler ?>
     <div class="signalment_button round_button pointer">
-    <form action="http://localhost/Projet/Admin/addTask.php" method="post">
+    <form action='http:'.$ROOT_NAME.'/Admin/addTask.php' method="post">
         <input type="hidden" name="id_oUser" value="<?=$_SESSION["id"]?>">
         <input type="hidden" name="id_user" value="<?=$id_user?>">
         <input type="hidden" name="id_comment" value="<?=$id_comment?>">
@@ -49,7 +53,7 @@ function signalmentRequestSent_button(){    //Cree le bouton quand on a deja sig
 
 function adminTask_buttons ($id,$id_adminTask,$type) {      //Genere les deux boutons?>
     <div class="adminTask_button">
-        <?php 
+        <?php
         adminTask_deleteAdminTask_button($id_adminTask);
         switch($type) {
             case 1: adminTask_deleteUser_button($id);break;
@@ -63,7 +67,7 @@ function adminTask_buttons ($id,$id_adminTask,$type) {      //Genere les deux bo
 
 function adminTask_deleteUser_button ($id) {    //Cree le bouton supprimer (cote utilisateur) ?>
     <div class="adminTask_delete_button">
-        <form action="http://localhost/Projet//Library//delete.php" method="post">
+        <form action='http:'.$ROOT_NAME.'/Library/delete.php' method="post">
             <input type="hidden" name="type" value="1">
             <input type="hidden" name="id_user" value="<?=$id?>">
             <input type="hidden" name="oldPage" value="<?='http://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];?>"> <?php //Permet la redirection vers l'ancienne page ?>
@@ -75,10 +79,10 @@ function adminTask_deleteUser_button ($id) {    //Cree le bouton supprimer (cote
 
 function adminTask_deletePost_button ($id) {     //Cree le bouton supprimer (cote publication)?>
     <div class="adminTask_delete_button">
-        <form action="http://localhost/Projet//Library//delete.php" method="post">
+        <form action='http:'.$ROOT_NAME.'/Library/delete.php' method="post">
             <input type="hidden" name="type" value="2">
             <input type="hidden" name="id_post" value="<?=$id?>">
-            <input type="hidden" name="oldPage" value="<?='http://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];?>"> <?php //Permet la redirection vers l'ancienne page ?>
+            <input type="hidden" name="oldPage" value="<?='http:/'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];?>"> <?php //Permet la redirection vers l'ancienne page ?>
             <input class="round_button red_button button" type="submit" value="Supprimer">
         </form>
     </div>
@@ -87,7 +91,7 @@ function adminTask_deletePost_button ($id) {     //Cree le bouton supprimer (cot
 
 function adminTask_deleteComment_button ($id) {    //Cree le bouton supprimer (cote commentaire) ?>
     <div class="adminTask_delete_button">
-        <form action="http://localhost/Projet//Library//delete.php" method="post">
+        <form action='http:'.$ROOT_NAME.'/Library//delete.php' method="post">
             <input type="hidden" name="type" value="3">
             <input type="hidden" name="id_comment" value="<?=$id?>">
             <input type="hidden" name="oldPage" value="<?='http://'.$_SERVER['HTTP_HOST'].$_SERVER['REQUEST_URI'];?>"> <?php //Permet la redirection vers l'ancienne page ?>
@@ -132,7 +136,7 @@ function printUserTask($line) {     //Affiche les taches liees aux utilisateurs
     if(!isset($line)) {
         exit;
     }
-    ?> 
+    ?>
     <a href="http://localhost/Projet/Home/profile.php?nickname=<?=$line['nickname']?>"">
         <div class="adminTask_box">
             <div class="adminTask_pp">

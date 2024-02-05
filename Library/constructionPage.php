@@ -22,7 +22,7 @@ function head($nom, $style) { //Construit le head cote html avec les parametres
 function searchbox() { //Genere une barre de recherche
 ?>
 <div class="sbox">
-            <form id="sb_form" action="http://localhost/Projet/Search/search.php" method="get">
+            <form id="sb_form" action="<?='http:'$WEBSITE_NAME.'/Search/search.php?>" method="get">
                 <div class="search_icon"><i class="fas fa-search"></i></div>
                 <input class="searchbar round_button noBackground sidebar_div_style pointer" type="search" name="q" placeholder="Recherchez" value>
             </form>

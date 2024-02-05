@@ -3,14 +3,15 @@
 require_once("../Library/data_Treatment.php");
 require_once("../Library/header.php");
 require_once("../Library/connection.php");
-phphead();
+require_once("../constants.php")
+phpHead();
 $data = $_POST;
 preTreatment($data);
 if (
     !isset($data) || empty($data["oldPage"]) || empty($data["type"]) ||
     (empty($data["id_user"]) &&(empty($data["id_post"]) && empty($data["id_comment"])))
 ) {
-    header('Location:http://localhost/Projet/Home/');
+    header('Location:http:'.$_SERVER['HTTP_HOST'].'Home/');
     exit;
 }
 $connection = connect("localhost", "root", "", "social");
