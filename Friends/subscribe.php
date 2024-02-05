@@ -1,8 +1,8 @@
 <?php
 //Recupere les donnes en post par un form, modifie la bd en ajoutant un lien a friends symbolisant l'abonnement
-require_once("..\Library\\header.php");
-require_once("..\Library\\data_Treatment.php");
-require_once("..\Friends\\friends_func.php");
+require_once("../Library/header.php");
+require_once("../Library/data_Treatment.php");
+require_once("../Friends/friends_func.php");
 phphead();
 $data = $_POST;
 preTreatment($data);

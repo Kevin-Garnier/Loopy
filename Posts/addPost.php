@@ -1,7 +1,7 @@
 <?php
-    require_once("..\Library\\form_valid.php");   //à modifier si besoin de ton coté
-    require_once("..\Library\header.php");   //à modifier si besoin de ton coté
-    require_once("..\Library\connection.php");//à modifier si besoin de ton coté
+    require_once("../Library/form_valid.php");   //à modifier si besoin de ton coté
+    require_once("../Library/header.php");   //à modifier si besoin de ton coté
+    require_once("../Library/connection.php");//à modifier si besoin de ton coté
     phpHead();
     $REQUIRE=consRequire(array("text"));
     $data=$_POST;
@@ -25,13 +25,13 @@
             if(isset($_FILES['image']) AND !empty(($_FILES['image']['tmp_name'])) ){
                 //Mettre l'image dans un dossier du serveur
                 if (exif_imagetype($_FILES['image']['tmp_name']) === 2){ //Images en format jpeg
-                    $chemin = 'C:\Xamp\htdocs\Projet\Posts\Images_post\\'.$last_id_post.'.jpg'; // image aura pour nom l'id du post
+                    $chemin = 'C:/Xamp/htdocs/Projet/Posts/Images_post//'.$last_id_post.'.jpg'; // image aura pour nom l'id du post
                     move_uploaded_file($_FILES['image']['tmp_name'],$chemin); //déplacer le fichier dans le dossier image_post du serveur
                     $req ='UPDATE posts SET image_name = "'.$last_id_post.'.jpg" WHERE id ='.$last_id_post.';';
 
 
                 }else if (exif_imagetype($_FILES['image']['tmp_name']) === 3){ //Images en format png
-                    $chemin = 'C:\Xamp\htdocs\Projet\Posts\Images_post\\'.$last_id_post.'.png';
+                    $chemin = 'C:/Xamp/htdocs/Projet/Posts/Images_post//'.$last_id_post.'.png';
                     move_uploaded_file($_FILES['image']['tmp_name'],$chemin);
                     $req ='UPDATE posts SET image_name = "'.$last_id_post.'.png"  WHERE id ='.$last_id_post.';';
                 }else{

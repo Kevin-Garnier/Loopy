@@ -1,11 +1,11 @@
 <?php
-require_once("..\Library\\constructionPage.php");
-require_once("..\Library\\posts_func.php");
-require_once("..\\Admin\\admin_func.php");
-require_once("..\Library\\notifications_func.php");
-require_once("..\Library\\messages_func.php");
-require_once("..\Library\\profile_func.php");
-require_once("..\Library\\search_func.php");
+require_once("../Library/constructionPage.php");
+require_once("../Library/posts_func.php");
+require_once("..//Admin/admin_func.php");
+require_once("../Library/notifications_func.php");
+require_once("../Library/messages_func.php");
+require_once("../Library/profile_func.php");
+require_once("../Library/search_func.php");
 
 function commentPage ($line) {
     if(empty($line)) {

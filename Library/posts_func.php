@@ -1,7 +1,7 @@
 <?php
-    require_once("..\Library\\connection.php");
-    require_once("..\Library\\constructionPage.php");
-    require_once("..\\Admin\\admin_func.php");
+    require_once("../Library/connection.php");
+    require_once("../Library/constructionPage.php");
+    require_once("../Admin/admin_func.php");
 
     function newsFeed(){ // Permet de généré le fil d'actualite
         $connection = connect("localhost", "root", "", "social");

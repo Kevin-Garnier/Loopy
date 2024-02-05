@@ -1,5 +1,5 @@
 <?php
-    require_once("..\Library\\form_valid_sign_up.php");   //à modifier si besoin de ton coté
+    require_once("../Library/form_valid_sign_up.php");   //à modifier si besoin de ton coté
 
     function ErrorformSignUp ($page, $num) { //Affiche un formulaire adapte aux problemes encontres lors de l'inscription
         GLOBAL $firstname,$lastname,$nickname,$mail,$birth,$sexe,$password,$password2,$error; ?>

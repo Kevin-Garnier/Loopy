@@ -1,8 +1,8 @@
 <?php
 	//Validation de Formulaire
 	//champ Require du formulaire
-	require_once("..\Library\\data_Treatment.php");
-	require_once("..\Library\\form_valid.php");
+	require_once("../Library/data_Treatment.php");
+	require_once("../Library/form_valid.php");
 
 	function crypte ($pwd) { //Crypte un mot de passe
 		return md5($pwd);
@@ -16,7 +16,7 @@
 	function pwd_valid ($pwd) { //verifie si le mot de passe respecte les conditions
 		GLOBAL $error;
 		$ok=true;
-		if(!preg_match("/^(?=.*\d)(?=.*[a-z])(?=.*[A-Z]).{8,30}$/",$pwd)) {
+		if(!preg_match("/^(?=.*/d)(?=.*[a-z])(?=.*[A-Z]).{8,30}$/",$pwd)) {
 			$error["password"]="Votre mot de passe doit contenir au moins 8 caractères au minimum et 30 au maximun(au moins une majuscule,une minuscule et un chiffre)";
 			$ok=false;
 		}

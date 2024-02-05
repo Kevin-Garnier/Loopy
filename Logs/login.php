@@ -1,9 +1,9 @@
 <?php
 //Gere le login
-require_once("..\Library\\create_form.php");
-require_once("..\Library\\header.php");
-require_once("..\Library\\connection.php");
-require_once("..\Library\\form_valid_login.php");
+require_once("../Library/create_form.php");
+require_once("../Library/header.php");
+require_once("../Library/connection.php");
+require_once("../Library/form_valid_login.php");
 require_once("session_init.php");
 $REQUIRES=consRequire(array("email","password"));
 $data=$_POST;
@@ -16,7 +16,7 @@ if(empty($data)) {
 }
 else {
 $connection=connect("localhost","root","","social");
-$req='SELECT id,admin_user,password FROM users WHERE mail=\''.$data["email"].'\';';
+$req='SELECT id,admin_user,password FROM users WHERE mail=/''.$data["email"].'/';';
 $results = mysqli_query($connection, $req);
 if(!$results) {
     ErrorformLogin("login.php",2);

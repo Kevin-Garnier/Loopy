@@ -1,8 +1,8 @@
 <?php
 //S'occupe de mettre un utilisateur admin
-require_once("..\Library\\data_Treatment.php");
-require_once("..\Library\\header.php");
-require_once("..\Library\\connection.php");
+require_once("../Library/data_Treatment.php");
+require_once("../Library/header.php");
+require_once("../Library/connection.php");
 phpHead();
 $data=$_POST;
 preTreatment($data);

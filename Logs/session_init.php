@@ -1,5 +1,5 @@
 <?php
-require_once("..\Library\\connection.php");
+require_once("../Library/connection.php");
     function session_init($connection,$id,$isAdmin) {
         session_start();
             $_SESSION["connected"]=true;

@@ -1,5 +1,5 @@
 <?php
-require_once("..\Library\\data_Treatment.php");
+require_once("../Library/data_Treatment.php");
 function consRequire($arg) {	//Construit la variable globale REQUIRE
     $REQUIRE=array();
     if (!empty($arg)) {

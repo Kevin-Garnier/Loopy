@@ -1,13 +1,13 @@
 <?php
-require_once("..\Library\\connection.php");
-require_once("..\Library\\header.php");
-require_once("..\Library\\constructionPage.php");
-require_once("..\\Admin\\admin_func.php");
+require_once("../Library/connection.php");
+require_once("../Library/header.php");
+require_once("../Library/constructionPage.php");
+require_once("../Admin/admin_func.php");
 
 function searchUser($search)
 { //Fonction de recherche coté users
     $connection = connect("localhost", "root", "", "social");
-    $req = 'SELECT * FROM users WHERE nickname LIKE \'%' . $search . '%\';';
+    $req = 'SELECT * FROM users WHERE nickname LIKE /'%' . $search . '%/';';
     if ($search == "") {
         $req = 'SELECT * FROM users;';
     }

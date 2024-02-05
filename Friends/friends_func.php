@@ -1,6 +1,6 @@
 
 <?php
-require_once("..\Library\\connection.php");
+require_once("../Library/connection.php");
 
 function subscribe($id,$friend_id) { //Ajoute un nouvel ami a la base de donnée friends
     $connection=connect("localhost","root","","social");

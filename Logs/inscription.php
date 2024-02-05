@@ -1,7 +1,7 @@
 <?php
-require_once("..\Library\\create_form_sign_up.php"); //à modifier si besoin de ton coté
-require_once("..\Library\\form_valid_sign_up.php");   //à modifier si besoin de ton coté
-require_once("..\Library\\connection.php");
+require_once("../Library/create_form_sign_up.php"); //à modifier si besoin de ton coté
+require_once("../Library/form_valid_sign_up.php");   //à modifier si besoin de ton coté
+require_once("../Library/connection.php");
 require_once("session_init.php");
 $REQUIRE = consRequire(array("firstname", "lastname", "nickname", "email", "birthday", "sexe", "password", "confirmPassword"));
 $data = $_POST;
@@ -33,14 +33,14 @@ if (!valid_form()) { // si tous les champs sont remplis mais reste des erreurs
     ErrorformSignUp("inscription.php", 2);
 } else {
     $req = 'INSERT INTO users(lastname,firstname,nickname,mail,birth,sexe,password)
-        VALUES (\'' . $lastname . '\',\'' . $firstname . '\',\'' . $nickname . '\',\'' . $mail . '\',\'' . $birth . '\',\'' . $sexe . '\',\'' . crypte($password) . '\');';
+        VALUES (/'' . $lastname . '/',/'' . $firstname . '/',/'' . $nickname . '/',/'' . $mail . '/',/'' . $birth . '/',/'' . $sexe . '/',/'' . crypte($password) . '/');';
 
     $results = mysqli_query($connection, $req);
 
     if (!$results) { ?>
         <h1> SERVER ERROR </h1>
     <?php } else {
-            $req= 'SELECT id from users WHERE nickname LIKE \''.$nickname.'\';'; //= a la place de LIKE
+            $req= 'SELECT id from users WHERE nickname LIKE /''.$nickname.'/';'; //= a la place de LIKE
             $results=mysqli_query($connection,$req);
             $line=mysqli_fetch_assoc($results);
             $req='INSERT INTO pp (id_user) VALUES ('.$line["id"].');';

@@ -1,8 +1,8 @@
 <?php
 //page de recuperation de la tache <form> en post et l'ajoute a la bd
-require_once("..\Library\\data_Treatment.php");
-require_once("..\Library\\header.php");
-require_once("..\Library\\connection.php");
+require_once("../Library/data_Treatment.php");
+require_once("../Library/header.php");
+require_once("../Library/connection.php");
 phphead();
 $data = $_POST;
 preTreatment($data);

@@ -1,5 +1,5 @@
 <?php
-require_once("..\Library\\constructionPage.php");
+require_once("../Library/constructionPage.php");
 //Fonction à adapter au besoin
 function ErrorformLogin ($page,$num) { //Affiche un formulaire adapte aux problemes encontres lors de la connexion
 head("Login",array("http://localhost/Projet/Style/loginform.css")); ?>

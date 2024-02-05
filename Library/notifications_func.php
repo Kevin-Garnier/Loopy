@@ -1,6 +1,6 @@
 <?php
-require_once("..\Library\\data_Treatment.php");
-require_once("..\Library\\constructionPage.php");
+require_once("../Library/data_Treatment.php");
+require_once("../Library/constructionPage.php");
 
 function printNotifs ($results) {   //Affiche les notifications
     if (isset($results)) {
@@ -74,7 +74,7 @@ function MessageLinkedBox ($line) { //Cree la notification quand on est suivi (p
         exit;
     }
     ?>
-    <a href="..\Messages\direct.php?to=<?=$line["nickname"]?>" >
+    <a href="../Messages/direct.php?to=<?=$line["nickname"]?>" >
         <div class="notification_box">
             <div class="notification_pp">
                 <img  src="http://localhost/Projet/pp/<?=getPp($line['id'])?>" alt="user_avatar" class="avatar round_icon">

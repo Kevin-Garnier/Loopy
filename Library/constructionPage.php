@@ -1,8 +1,8 @@
 <?php
-require_once("..\Friends\\friends_func.php");
-require_once("..\Library\\connection.php");
-require_once("..\Library\\data_Treatment.php");
-require_once("..\\Admin\\admin_func.php");
+require_once("../Friends/friends_func.php");
+require_once("../Library/connection.php");
+require_once("../Library/data_Treatment.php");
+require_once("..//Admin/admin_func.php");
 
 function head($nom, $style) { //Construit le head cote html avec les parametres
 ?>

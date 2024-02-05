@@ -1,8 +1,8 @@
 <?php
-    require_once("..\Library\\form_valid.php");
-    require_once("..\Library\data_Treatment.php");
-    require_once("..\Library\header.php");
-    require_once("..\Library\connection.php");
+    require_once("../Library/form_valid.php");
+    require_once("../Library/data_Treatment.php");
+    require_once("../Library/header.php");
+    require_once("../Library/connection.php");
     phphead();
     $REQUIRE=consRequire(array("content"));
     $data=$_POST;

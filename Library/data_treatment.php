@@ -1,5 +1,5 @@
 <?php
-require_once("..\Library\\connection.php");
+require_once("../Library/connection.php");
 function preTreatmentChamp($champ,$connection) {//Traite les char en char html
     if (!empty($champ)) {
         $champ=trim($champ);

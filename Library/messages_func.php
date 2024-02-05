@@ -1,5 +1,5 @@
 <?php
-require_once("..\Library\\connection.php");
+require_once("../Library/connection.php");
 function messageInputBar($id_user, $id_toUser, $friend_nickname)
 { ?>
     <form action="addMessages.php" method="post">

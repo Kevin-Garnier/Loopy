@@ -1,6 +1,6 @@
 <?php
-require_once("..\Library\\connection.php");
-require_once("..\Library\\constructionPage.php");
+require_once("../Library/connection.php");
+require_once("../Library/constructionPage.php");
 
 function biography($data,$id_user){ // a mettre dans un autre fichier?>
     <div class="bio_box noDecoration_links round_button">

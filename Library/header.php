@@ -1,5 +1,5 @@
 <?php
-require_once("..\Library\\connection.php");
+require_once("../Library/connection.php");
 session_start();
 function phpHead() { //OBLIGATOIRE SUR TOUTE LES PAGE !!!:
     //Verfie si l'utilisateur est passé par login et est bien connecté
